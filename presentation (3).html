@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAU Gold Lending Facility</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1a2a3a 100%); color: #f1f5f9; overflow-y: scroll; overflow-x: hidden; }
+.slideshow { width: 100%; height: auto; display: block; }
+.slide { display: block; width: 100%; min-height: 100vh; padding: 80px; background: linear-gradient(135deg, #0f172a 0%, #1a2a3a 100%); }
+h1 { font-size: 56px; color: #d4af37; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+h2 { font-size: 44px; color: #d4af37; margin-bottom: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+p { font-size: 20px; color: #cbd5e1; margin: 15px 0; line-height: 1.8; }
+ul { margin: 20px 0 20px 40px; }
+li { font-size: 18px; color: #cbd5e1; margin: 12px 0; }
+a { color: #38bdf8; text-decoration: underline; font-weight: bold; }
+strong { color: #d4af37; }
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0; }
+.stat-box { background: rgba(212, 175, 55, 0.1); border: 2px solid #d4af37; padding: 25px; border-radius: 8px; text-align: center; }
+.stat-box h3 { color: #d4af37; font-size: 24px; margin-bottom: 10px; }
+.stat-box p { color: #38bdf8; font-size: 28px; font-weight: bold; }
+.chart-container { width: 100%; height: 400px; margin: 30px 0; position: relative; background: rgba(0,0,0,0.3); border-radius: 10px; padding: 20px; border-left: 4px solid #d4af37; }
+</style>
+</head>
+<body>
+
+<div class="slideshow">
+
+<!-- Slide 1: Title -->
+<div class="slide">
+<h1>KAU Gold-Backed Lending Facility</h1>
+<p style="font-size: 28px; margin-top: 40px;"><strong>$10,000,000 Secured Credit Facility</strong></p>
+<p style="font-size: 32px; color: #d4af37; margin-top: 20px;"><strong>Lender Return: 7.5%–12% p.a.</strong></p>
+<div style="margin-top: 60px; border-left: 4px solid #d4af37; padding-left: 20px;">
+<p>Term: 6–12 months, renewable</p>
+<p>Custody: Lender & lawyer-controlled Fireblocks smart contract</p>
+<p>Collateral: LBMA-certified allocated gold (KAU)</p>
+</div>
+</div>
+
+<!-- Slide 2: Executive Summary -->
+<div class="slide">
+<h2>Executive Summary</h2>
+<div class="stats-grid">
+<div class="stat-box"><h3>Loan Amount</h3><p>$10,000,000</p></div>
+<div class="stat-box"><h3>Lender Return</h3><p>7.5%–12% p.a.</p></div>
+<div class="stat-box"><h3>Annual Income</h3><p>$750k–$1.2M</p></div>
+<div class="stat-box"><h3>Term</h3><p>6–12 months</p></div>
+</div>
+<ul>
+<li>Collateral: <strong>KAU</strong> (tokenised gold)</li>
+<li>LTV: <strong>60–65%</strong> (conservative)</li>
+<li>Custody: <strong>Lender & lawyer-controlled Fireblocks</strong></li>
+<li>Repayment: Interest-only or amortising (flexible)</li>
+</ul>
+</div>
+
+<!-- Slide 3: Lender Return Chart -->
+<div class="slide">
+<h2>Lender Return Scenarios (Annual Income)</h2>
+<div class="chart-container">
+<canvas id="returnChart"></canvas>
+</div>
+<p style="text-align: center; margin-top: 20px;">Based on $10M principal at varying interest rates over 12 months</p>
+</div>
+
+<!-- Slide 4: What is KAU -->
+<div class="slide">
+<h2>What is KAU?</h2>
+<ul>
+<li><strong>1 KAU</strong> = 1 gram of LBMA-certified gold</li>
+<li>Allocated, independently audited vaults (Brink's, Loomis, Malca-Amit)</li>
+<li>Fully redeemable for physical bullion</li>
+<li>Liquid on major exchanges (Kinesis, ABX)</li>
+<li>Legal title belongs to token holder</li>
+<li>No rehypothecation or pooling risk</li>
+<li>Integrates with institutional custody (Fireblocks multi-sig)</li>
+</ul>
+<p style="margin-top: 30px; background: rgba(212, 175, 55, 0.1); padding: 15px; border-left: 4px solid #d4af37;"><strong>Ranked among top 5 global gold-backed tokens</strong> alongside XAUT, PAXG, DGX, PMGT</p>
+</div>
+
+<!-- Slide 5: Gold Performance Chart -->
+<div class="slide">
+<h2>Gold Price Performance & Outlook</h2>
+<div class="chart-container">
+<canvas id="goldChart"></canvas>
+</div>
+<p style="text-align: center; margin-top: 20px;">12-month performance: +50% | Current: $4,000+/oz | Outlook: Bullish structurally</p>
+</div>
+
+<!-- Slide 6: Interest Rate Context - GLOBAL BENCHMARKS -->
+<div class="slide">
+<h2>Market Interest Rate Benchmarks (Global)</h2>
+<ul style="margin-top: 30px; font-size: 20px;">
+<li style="margin: 20px 0;"><strong>Global Commercial Banks (Secured/Asset-Backed):</strong> 5%–9% per annum</li>
+<li style="margin: 20px 0;"><strong>Private Credit & Direct Lending (Secured):</strong> 7%–12% per annum</li>
+<li style="margin: 20px 0;"><strong>Specialist Bullion & Commodity Finance:</strong> 6%–15% per annum</li>
+<li style="margin: 20px 0;"><strong>High-Yield Secured Lending:</strong> 10%–18% per annum</li>
+</ul>
+<div style="margin-top: 40px; background: linear-gradient(to right, rgba(52, 211, 153, 0.1), rgba(212, 175, 55, 0.15)); border: 2px solid #d4af37; padding: 25px; border-radius: 8px;">
+<p style="font-size: 18px; margin-bottom: 15px;"><strong style="color: #d4af37;">━━━ INTEREST RATE SPECTRUM ━━━</strong></p>
+<p style="font-size: 16px; color: #cbd5e1; margin: 10px 0;"><span style="color: #38bdf8;">●</span> Bank Lending: 5% ───────────── 9%</p>
+<p style="font-size: 16px; color: #cbd5e1; margin: 10px 0;"><span style="color: #38bdf8;">●</span> Private Credit: 7% ───────────── 12%</p>
+<p style="font-size: 16px; color: #d4af37; margin: 10px 0;"><span style="color: #d4af37;">●</span> Bullion Finance: 6% ───────────── 15%</p>
+<p style="font-size: 16px; color: #ffd700; margin: 10px 0;"><span style="color: #ffd700;">★ THIS FACILITY: 7.5%–12% ★</span></p>
+<p style="margin-top: 20px; font-size: 18px;"><strong style="color: #d4af37;">Positioned in the mid-to-upper tier of global secured lending markets, with allocated gold backing and lender-controlled custody.</strong></p>
+</div>
+</div>
+
+<!-- Slide 7: Lender Economics -->
+<div class="slide">
+<h2>Lender Economics Summary</h2>
+<div class="stats-grid">
+<div class="stat-box"><h3>Principal</h3><p>$10,000,000</p></div>
+<div class="stat-box"><h3>Return Rate</h3><p>7.5%–12% p.a.</p></div>
+<div class="stat-box"><h3>Annual Income</h3><p>$750k–$1.2M</p></div>
+<div class="stat-box"><h3>Tenor</h3><p>6–12 months</p></div>
+</div>
+<ul style="margin-top: 30px;">
+<li>Collateral buffer: <strong>35–40% at inception</strong></li>
+<li>Gold appreciation: <strong>Further improves coverage</strong> over time</li>
+<li>Facility renewal: <strong>Flexible renewable terms</strong></li>
+<li>Fully secured: <strong>By allocated LBMA gold</strong></li>
+</ul>
+</div>
+
+<!-- Slide 8: Collateral & LTV -->
+<div class="slide">
+<h2>Collateral & LTV Analysis</h2>
+<div class="stats-grid">
+<div class="stat-box"><h3>Target LTV</h3><p>60–65%</p></div>
+<div class="stat-box"><h3>At 60% LTV</h3><p>$16.67M KAU (40% buffer)</p></div>
+<div class="stat-box"><h3>At 65% LTV</h3><p>$15.38M KAU (35% buffer)</p></div>
+<div class="stat-box"><h3>Market Benchmark</h3><p>50–75% LTV</p></div>
+</div>
+<ul style="margin-top: 30px;">
+<li>Daily mark-to-market against <strong>LBMA PM spot price</strong></li>
+<li>Gold appreciation <strong>automatically reduces LTV</strong> and improves coverage</li>
+<li>Conservative positioning ensures <strong>substantial downside protection</strong></li>
+</ul>
+</div>
+
+<!-- Slide 9: Custody & Control -->
+<div class="slide">
+<h2>Custody & Control (Lender Protected)</h2>
+<div style="background: rgba(52, 211, 153, 0.1); border: 2px solid #34d399; padding: 25px; border-radius: 8px; margin: 20px 0;">
+<h3 style="color: #34d399; margin-bottom: 15px;">✓ Lender & Lawyer-Controlled Security</h3>
+</div>
+<ul>
+<li><strong>Fireblocks smart contract multi-sig vault:</strong> Industry-leading custody infrastructure</li>
+<li><strong>Lender & lawyer hold signing keys:</strong> Borrower cannot unilaterally move collateral</li>
+<li><strong>Security interest:</strong> Clear, documented, perfected under applicable law</li>
+<li><strong>Daily monitoring:</strong> Real-time valuation and compliance tracking</li>
+<li><strong>Operational efficiency:</strong> Instant settlement vs. physical bullion logistics</li>
+<li><strong>Zero rehypothecation risk:</strong> Allocated gold, fully segregated</li>
+</ul>
+</div>
+
+<!-- Slide 10: Risk Mitigation -->
+<div class="slide">
+<h2>Risk Mitigation & Protections</h2>
+<ul>
+<li><strong>Allocated gold:</strong> No rehypothecation or pooling risk</li>
+<li><strong>Tier-one vaulting:</strong> Brink's, Loomis, Malca-Amit (professionally insured)</li>
+<li><strong>Transparent pricing:</strong> Global LBMA spot references, third-party verification</li>
+<li><strong>Institutional custody:</strong> Fireblocks smart contract multi-sig escrow</li>
+<li><strong>Conservative LTV:</strong> 35–40% safety buffer at inception</li>
+<li><strong>Strong fundamentals:</strong> Gold +50% YoY, structurally bullish outlook</li>
+<li><strong>No LTV breach provisions:</strong> Collateral always maintained above agreed levels</li>
+</ul>
+<p style="margin-top: 30px; background: rgba(212, 175, 55, 0.1); padding: 15px; border-left: 4px solid #d4af37;"><strong>Multiple layers of lender protection</strong> ensure principal safety and return certainty</p>
+</div>
+
+<!-- Slide 11: Forward Outlook -->
+<div class="slide">
+<h2>Gold Outlook & Market Drivers</h2>
+<div class="stats-grid">
+<div class="stat-box"><h3>J.P. Morgan</h3><p>$3,675/oz (Q4 2025)</p></div>
+<div class="stat-box"><h3>Goldman Sachs/LBMA</h3><p>$4,500–$5,000/oz</p></div>
+<div class="stat-box"><h3>Last 12 months</h3><p>+50% performance</p></div>
+<div class="stat-box"><h3>Consensus</h3><p>Structurally Bullish</p></div>
+</div>
+<ul style="margin-top: 30px;">
+<li>Central bank buying continues</li>
+<li>Geopolitical risk premium maintained</li>
+<li>Inflation hedging demand strong</li>
+<li>Gold in higher price regime long-term</li>
+</ul>
+</div>
+
+<!-- Slide 12: Collateral Flow -->
+<div class="slide">
+<h2>Collateral Flow & Cashout Options</h2>
+<div style="background: rgba(52, 211, 153, 0.1); border-left: 4px solid #34d399; padding: 20px; margin: 20px 0;">
+<p><strong style="color: #34d399;">Step 1:</strong> KAU deposited into Fireblocks escrow</p>
+<p><strong style="color: #34d399;">Step 2:</strong> Lender & lawyer verify and establish control</p>
+<p><strong style="color: #34d399;">Step 3:</strong> Lender exit options (multiple liquidity paths):</p>
+<ul style="margin-top: 10px;">
+<li>Kinesis exchange liquidation</li>
+<li>ABX redemption for physical gold</li>
+<li>Third-party OTC sales</li>
+</ul>
+<p style="margin-top: 15px;"><strong style="color: #34d399;">Step 4:</strong> Full audit trail on-chain transparency</p>
+</div>
+</div>
+
+<!-- Slide 13: KAU Comparison -->
+<div class="slide">
+<h2>KAU vs Gold-Backed Tokens</h2>
+<p><strong>Leading regulated, fully-audited gold-backed tokens:</strong></p>
+<div class="stats-grid" style="margin-top: 20px;">
+<div class="stat-box"><h3>XAUT</h3><p>Tether Gold</p></div>
+<div class="stat-box"><h3>PAXG</h3><p>Pax Gold</p></div>
+<div class="stat-box"><h3>KAU</h3><p>Kinesis Gold</p></div>
+<div class="stat-box"><h3>DGX / PMGT</h3><p>Digix / Perth Mint</p></div>
+</div>
+<p style="margin-top: 30px;">All allocated, redeemable, independently verified. <a href="https://margex.com/en/blog/what-is-gold-backed-cryptocurrency-the-future-of-crypto-assets/" target="_blank">See Margex detailed comparison</a></p>
+<p><a href="https://coinmarketcap.com/currencies/gold-kau/" target="_blank">KAU on CoinMarketCap</a></p>
+</div>
+
+<!-- Slide 14: Facility Structure -->
+<div class="slide">
+<h2>Facility Structure & Terms</h2>
+<ul>
+<li><strong>Loan Amount:</strong> $10,000,000</li>
+<li><strong>Term:</strong> 6–12 months, renewable</li>
+<li><strong>Lender Return:</strong> 7.5%–12% p.a.</li>
+<li><strong>Repayment:</strong> Interest-only or amortising (flexible)</li>
+<li><strong>No LTV breach provisions:</strong> Collateral always maintained above agreed levels</li>
+<li><strong>Flexible tenor:</strong> Subject to negotiation and market conditions</li>
+<li><strong>Drawdown:</strong> Full upfront or tranches (negotiable)</li>
+<li><strong>Seasoning:</strong> Immediate or 30-day settlement (per agreement)</li>
+</ul>
+</div>
+
+<!-- Slide 15: Contact - CORRECTED EMAIL -->
+<div class="slide">
+<h2>Contact Details</h2>
+<p style="font-size: 24px; margin-top: 40px;"><strong>For further information or to discuss this facility:</strong></p>
+<p style="font-size: 22px; margin-top: 30px;"><strong>Email:</strong> <a href="mailto:gold@xsd.is">gold@xsd.is</a></p>
+<div style="margin-top: 60px; border-top: 2px solid #d4af37; padding-top: 20px;">
+<p style="font-size: 18px;"><strong>Exchange & Verification Links:</strong></p>
+<p><a href="https://coinmarketcap.com/currencies/gold-kau/" target="_blank">→ KAU (CoinMarketCap)</a></p>
+<p><a href="https://kinesis.money" target="_blank">→ Kinesis Exchange</a></p>
+<p><a href="https://kinesisbullion.com" target="_blank">→ Kinesis Bullion</a></p>
+<p><a href="https://abx.com" target="_blank">→ ABX Exchange</a></p>
+</div>
+</div>
+
+</div>
+
+<script>
+let charts = {};
+
+window.addEventListener('load', () => {
+  createReturnChart();
+  createGoldChart();
+});
+
+function createReturnChart() {
+  const ctx = document.getElementById('returnChart');
+  if (!ctx) return;
+  charts.return = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['7.5%', '9.0%', '10.5%', '12.0%'],
+      datasets: [{
+        label: 'Annual Lender Income ($)',
+        data: [750000, 900000, 1050000, 1200000],
+        backgroundColor: ['#d4af37', '#ffd700', '#d4af37', '#ffd700'],
+        borderColor: '#38bdf8',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 14 } } } },
+      scales: {
+        y: { ticks: { color: '#cbd5e1', callback: (v) => '$' + (v/1000000).toFixed(1) + 'M' }, grid: { color: 'rgba(212, 175, 55, 0.1)' } },
+        x: { ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(212, 175, 55, 0.1)' } }
+      }
+    }
+  });
+}
+
+function createGoldChart() {
+  const ctx = document.getElementById('goldChart');
+  if (!ctx) return;
+  charts.gold = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Nov 2024', 'Dec 2024', 'Jan 2025', 'Feb 2025', 'Mar 2025'],
+      datasets: [{
+        label: 'Gold Price ($/oz)',
+        data: [2700, 2800, 3200, 3800, 4000],
+        borderColor: '#d4af37',
+        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+        borderWidth: 3,
+        fill: true,
+        tension: 0.4,
+        pointBackgroundColor: '#ffd700',
+        pointRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 14 } } } },
+      scales: {
+        y: { ticks: { color: '#cbd5e1', callback: (v) => '$' + v }, grid: { color: 'rgba(212, 175, 55, 0.1)' } },
+        x: { ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(212, 175, 55, 0.1)' } }
+      }
+    }
+  });
+}
+</script>
+
+</body>
+</html>
